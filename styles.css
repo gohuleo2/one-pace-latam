@@ -1,0 +1,123 @@
+:root {
+    --primary-color: #66c0ef;
+    --background-color: #1a1a1a;
+    --text-color: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* Prevent horizontal overflow across the site (fixes accidental page width > viewport) */
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+/* Global link colors to match site palette (applies across pages, incl. main.html) */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #4ba8d8;
+    text-decoration: underline;
+}
+
+.header {
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 0.5rem 1rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: 70px;
+}
+
+.header a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+.hero {
+    /* Make hero fit the viewport minus the fixed header to avoid page scroll */
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* normal padding; header is fixed so we don't add header height here (caused extra page height) */
+    padding: 2rem;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('img/background.jpg') center/cover;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* Make hero text links more prominent on main.html */
+.hero a:not(.button) {
+    color: #66c0ef;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(77,208,225,0.25);
+}
+
+.hero a:not(.button):hover {
+    color: #42b0be;
+}
+
+/* Button styles */
+.button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    background-color: #4ba8d8;
+    color: rgb(238, 238, 238)
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+}

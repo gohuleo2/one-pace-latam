@@ -1,0 +1,407 @@
+.watch-container {
+    display: flex;
+    margin-top: 70px;
+    min-height: calc(100vh - 70px);
+    position: relative;
+}
+
+/* Make the watch area use box-sizing so paddings don't increase measured height
+   and constrain the content height so the page itself doesn't exceed 100vh. */
+.watch-container, .content, .sidebar {
+    box-sizing: border-box;
+}
+
+.sidebar {
+    width: 300px;
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    overflow-y: auto;
+    height: calc(100vh - 70px);
+    position: fixed;
+    top: 70px;
+    left: 0;
+    z-index: 1200;
+}
+
+.search-box {
+    margin-bottom: 1.5rem;
+}
+
+/* Search input: single consolidated rule to avoid duplicate declarations */
+.search-box input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    padding: 0.6rem 0.8rem;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+}
+
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.arc-list {
+    overflow-y: auto;
+}
+
+.arc {
+    margin-bottom: 1.5rem;
+}
+
+.arc h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.arc ul {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: 0.4rem;
+    cursor: pointer;
+    /* Position the toggle inside the header to avoid viewport clipping (scrollbar) */
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1300;
+    outline: none;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-color);
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        width: 100%;
+        max-width: 300px;
+        background-color: rgba(0, 0, 0, 0.95);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .watch-container {
+        flex-direction: column;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 1rem;
+        width: 100%;
+    }
+
+    .episode-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .episode-actions .button {
+        width: 100%;
+        text-align: center;
+        margin: 0;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+    }
+}
+
+.arc ul li {
+    margin: 0.5rem 0;
+}
+
+.arc ul li a {
+    color: rgba(255,255,255,0.95);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.arc ul li a:hover {
+    color: var(--primary-color);
+}
+
+.arc-list a.active {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.content {
+    margin-left: 320px;
+    padding: 2rem;
+    flex-grow: 1;
+    /* Prevent the whole page from growing beyond the viewport: allow internal scrolling */
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+}
+
+.episode-info {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.episode-info h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.episode-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.meta-item {
+    display: inline-flex;
+    gap: 0.6rem; /* increased gap for consistent spacing between icon and text */
+    align-items: center;
+    color: rgba(255,255,255,0.85);
+    min-width: 140px;
+}
+
+.meta-item svg {
+    flex-shrink: 0;
+    width: 18px; /* normalize icon size so spacing is consistent */
+    height: 18px;
+    display: inline-block;
+}
+
+.meta-item .meta-value {
+    font-weight: 600;
+    line-height: 1.2;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+@media (max-width: 768px) {
+    .watch-container {
+        flex-direction: column;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .episode-info {
+        padding: 1rem;
+    }
+
+    .episode-meta {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .meta-item {
+        width: 100%;
+    }
+
+    .meta-item .meta-value {
+        flex: 1;
+        font-size: 0.95rem;
+    }
+
+    /* Show content first on mobile */
+    .content {
+        order: 1;
+        margin-left: 0 !important;
+        padding: 1rem;
+        width: 100%;
+    }
+
+    /* Sidebar becomes an overlay panel (after content in source order)
+       and keeps its sliding behavior. */
+    .sidebar {
+        order: 2;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        width: 100%;
+        max-width: 300px;
+        z-index: 1200;
+        background-color: rgba(0,0,0,0.95);
+        height: calc(100vh - 70px);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    /* Ensure the menu toggle sits above everything */
+    .menu-toggle {
+        z-index: 1300;
+    }
+}
+
+/* Backdrop shown when sidebar is active on mobile */
+.sidebar-backdrop {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.45);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 1199;
+}
+
+.sidebar-backdrop.visible {
+    pointer-events: auto;
+    opacity: 1;
+}
+
+.episode-description {
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.episode-actions {
+    /* stack rows vertically; each row (.link-section) contains horizontal buttons */
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.link-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--primary-color);
+    color: var(--background-color);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.link-button:hover {
+    background: #2596be;
+    color: #d4d4d4;
+    font-weight: 600;
+}
+
+/* Focus styles for keyboard users */
+.link-button:focus,
+.link-button:focus-visible {
+    outline: 3px solid rgba(102,192,239,0.24);
+    outline-offset: 2px;
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.link-button .pd-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.link-badge {
+    margin-left: 0.4rem;
+    padding: 0.12rem 0.35rem;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--background-color);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.link-button.incomplete {
+    opacity: 0.75;
+}
+
+.no-links {
+    color: rgba(255,255,255,0.75);
+}
+
+.link-section {
+    margin-bottom: 0.75rem;
+}
+
+.link-section-title {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+}
+
+.link-section-row {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+/* Global link styles tuned to site palette */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #1c3f52;
+    text-decoration: underline;
+}
+
+/* Make inline links inside descriptions stand out and readable */
+.episode-description a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.button-secondary {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.button-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+/* End of file mobile overrides (no duplicate rules) */

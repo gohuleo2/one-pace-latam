@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ver Arcos - One Pace</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="watch.css">
+</head>
+<body>
+    <header class="header">
+        <a href="main.html">
+            <img src="img/logo.svg" alt="One Pace Logo" class="logo">
+        </a>
+        <button class="menu-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+    
+    <main class="watch-container">
+        <div class="sidebar">
+            <div class="search-box">
+                <input type="text" placeholder="Buscar arco..." id="searchInput">
+            </div>
+            <nav class="arc-list" id="arcList">
+                <div class="arc">
+                    <h3>East Blue</h3>
+                    <ul>
+                        <li><a href="#romance-dawn">Romance Dawn</a></li>
+                        <li><a href="#ciudad-orange">Ciudad Orange</a></li>
+                        <li><a href="#villa-syrup">Villa Syrup</a></li>
+                        <li><a href="#gaimon">Gaimon</a></li>
+                        <li><a href="#baratie">Baratie</a></li>
+                        <li><a href="#arlong-park">Arlong Park</a></li>
+                        <li><a href="#buggy">Las aventuras de los Piratas de Buggy</a></li>
+                        <li><a href="#loguetown">Loguetown</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Arabasta</h3>
+                    <ul>
+                        <li><a href="#reverse-mountain">Reverse Mountain</a></li>
+                        <li><a href="#whisky-peak">Whisky Peak</a></li>
+                        <li><a href="#koby-meppo">El diario de la lucha de Koby-Meppo</a></li>
+                        <li><a href="#little-garden">Little Garden</a></li>
+                        <li><a href="#drum">Isla de Drum</a></li>
+                        <li><a href="#arabasta">Arabasta</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Sky Island</h3>
+                    <ul>
+                        <li><a href="#jaya">Jaya</a></li>
+                        <li><a href="#skypiea">Skypiea</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Water Seven</h3>
+                    <ul>
+                        <li><a href="#long-ring-long-land">Long Ring Long Land</a></li>
+                        <li><a href="#water-seven">Water Seven</a></li>
+                        <li><a href="#enies-lobby">Enies Lobby</a></li>
+                        <li><a href="#post-enies-lobby">Post-Enies Lobby</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Thriller Bark</h3>
+                    <ul>
+                        <li><a href="#thriller-bark">Thriller Bark</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Summit War</h3>
+                    <ul>
+                        <li><a href="#sabaody">Sabaody</a></li>
+                        <li><a href="#amazon-lily">Amazon Lily</a></li>
+                        <li><a href="#impel-down">Impel Down</a></li>
+                        <li><a href="#mini-mugiwara">Si fueras a salir de viaje... Las aventuras de los Sombrero de Paja</a></li>
+                        <li><a href="#marineford">Marineford</a></li>
+                        <li><a href="#3d2y">3D2Y</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Isla Gyojin</h3>
+                    <ul>
+                        <li><a href="#regreso-sabaody">Regreso a Sabaody</a></li>
+                        <li><a href="#isla-gyojin">Isla Gyojin</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Dressrosa</h3>
+                    <ul>
+                        <li><a href="#punk-hazard">Punk Hazard</a></li>
+                        <li><a href="#dressrosa">Dressrosa</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Whole Cake</h3>
+                    <ul>
+                        <li><a href="#zou">Zou</a></li>
+                        <li><a href="#whole-cake">Whole Cake</a></li>
+                        <li><a href="#levely">Levely</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Wa (wano)</h3>
+                    <ul>
+                        <li><a href="#wano">País de Wa</a></li>
+                    </ul>
+                </div>
+
+                <div class="arc">
+                    <h3>Saga Final</h3>
+                    <ul>
+                        <li><a href="#egghead">Egghead</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <div class="content">
+                <div class="episode-info" id="arcInfo">
+                <h2 id="arcTitle">Selecciona un arco</h2>
+                <div class="episode-meta" id="arcMeta">
+                    <!-- arc label removed as requested -->
+                    <span class="meta-item" id="arcChapters">
+                        <!-- manga icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 2L14 6.5V17.5L19 13V2M6.5 5C4.55 5 2.45 5.4 1 6.5V21.16C1 21.41 1.25 21.66 1.5 21.66C1.6 21.66 1.65 21.59 1.75 21.59C3.1 20.94 5.05 20.5 6.5 20.5C8.45 20.5 10.55 20.9 12 22C13.35 21.15 15.8 20.5 17.5 20.5C19.15 20.5 20.85 20.81 22.25 21.56C22.35 21.61 22.4 21.59 22.5 21.59C22.75 21.59 23 21.34 23 21.09V6.5C22.4 6.05 21.75 5.75 21 5.5V19C19.9 18.65 18.7 18.5 17.5 18.5C15.8 18.5 13.35 19.15 12 20V6.5C10.55 5.4 8.45 5 6.5 5Z"/>
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                        </svg>
+                        <span class="meta-value" id="arcChaptersValue">—</span>
+                    </span>
+                    <span class="meta-item" id="arcEpisodes">
+                        <!-- tv icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.16,3L6.75,4.41L9.34,7H4C2.89,7 2,7.89 2,9V19C2,20.11 2.89,21 4,21H20C21.11,21 22,20.11 22,19V9C22,7.89 21.11,7 20,7H14.66L17.25,4.41L15.84,3L12,6.84L8.16,3M4,9H17V19H4V9M19.5,9A1,1 0 0,1 20.5,10A1,1 0 0,1 19.5,11A1,1 0 0,1 18.5,10A1,1 0 0,1 19.5,9M19.5,12A1,1 0 0,1 20.5,13A1,1 0 0,1 19.5,14A1,1 0 0,1 18.5,13A1,1 0 0,1 19.5,12Z"/>
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        </svg>
+                        <span class="meta-value" id="arcEpisodesValue">—</span>
+                    </span>
+                </div>
+                <p class="episode-description" id="arcDescription">
+                    Bienvenido — selecciona un arco desde el menú para ver los episodios y enlaces disponibles.
+                    <br><br>Agradecimientos a todo el equipo de One Pace por su increíble trabajo, al equipo de Shichibukai Fansub por sus estupendos subtítulos, a todos los mencionados en los enlaces y al equipo de Onigashima Paced. Obviamente también a toda la comunidad del <a href="https://discord.com/invite/onepace">servidor de Discord de One Pace</a>.
+                    <br><br><br>Si se desea ver One Pace a través de Stremio se recomienda usar el addon oficial que funciona a través de torrents (el cual el enlace del mismo es este "https://fedew04.github.io/OnePaceStremio/manifest.json") o sino el <a href="https://github.com/CarmeloCampos/one-pace-stremio-latam">addon creado por CarmeloCampos</a> que usa los enlaces de Pixeldrain (el cual el enlace del mismo es este "https://one-pace-latam-stremio.pages.dev/manifest.json").
+                </p>
+                <div class="episode-actions" id="arcLinks">
+                    <!-- Buttons for available mirrors/qualities will be injected here by watch.js -->
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="watch.js"></script>
+</body>
+</html>
