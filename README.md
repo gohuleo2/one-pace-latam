@@ -1,2 +1,4 @@
 # one-pace-latam
-One Pace alternative to the official website to have access to the episodes
+An alternative to the official One Pace website for accessing the episodes.
+
+All the credits to the amazing One Pace team.
